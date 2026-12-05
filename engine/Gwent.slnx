@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gwent.Bots/Gwent.Bots.csproj" />
+    <Project Path="src/Gwent.Data/Gwent.Data.csproj" />
+    <Project Path="src/Gwent.Engine/Gwent.Engine.csproj" />
+    <Project Path="src/Gwent.Sim/Gwent.Sim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gwent.Engine.Tests/Gwent.Engine.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/ExportCards/ExportCards.csproj" />
+  </Folder>
+</Solution>

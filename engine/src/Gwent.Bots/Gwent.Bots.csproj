@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Igual que el motor: netstandard2.1 + C# 9 para que el oponente de IA pueda usarse en Unity. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gwent.Engine\Gwent.Engine.csproj" />
+    <!-- Necesario para los records de C# 9 en netstandard2.1. -->
+    <Compile Include="..\Gwent.Engine\Polyfills.cs" Link="Polyfills.cs" />
+  </ItemGroup>
+
+</Project>
