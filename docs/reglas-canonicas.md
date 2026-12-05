@@ -41,11 +41,13 @@ En su turno, el jugador **juega una carta** o **pasa**.
 Se **calcula** cada vez a partir del estado, nunca se guarda **(cambio: antes se mutaba `power` en cada frame)**:
 
 ```
-oro                      → poder base
-plata con clima en fila  → 1
-plata                    → (valorFijado ?? base) × repetidas × (buff ? 2 : 1) + delta   (mínimo 0)
+oro    → poder base
+plata  → base × repetidas × (buff ? 2 : 1) + delta   (mínimo 0)
+         donde base = 1 si hay clima en la fila; si no, valorFijado ?? poder base
 ```
 
+- El clima **cambia la base a 1**, pero los multiplicadores se siguen aplicando encima.
+  Ejemplo: una carta de poder 3 en una fila con buff vale 6; con clima vale 1 × 2 = 2; tras el despeje vuelve a 6.
 - `valorFijado` lo pone el efecto *Promedio*; `delta` lo pone el efecto *−5*.
 - `repetidas` solo cuenta en cartas con el efecto *Carta repetida*: es el número de copias de esa carta que hay en la misma fila.
 - La **puntuación** de un jugador es la suma del poder de sus unidades.

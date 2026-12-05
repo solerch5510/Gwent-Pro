@@ -449,9 +449,10 @@ namespace Gwent.Engine
         {
             if (!c.Def.IsUnit) return 0;                  // señuelo
             if (c.Def.IsGold) return c.Def.BasePower;     // inmune
-            if (s.IsWeatherActive(row.Type)) return 1;
 
-            int value = c.SetPower ?? c.Def.BasePower;
+            // El clima no anula la carta: cambia su base a 1, y los multiplicadores se aplican encima
+            // (con buff: 1 × 2 = 2). Así se comportaba el juego en Unity (decisión D10).
+            int value = s.IsWeatherActive(row.Type) ? 1 : (c.SetPower ?? c.Def.BasePower);
             if (c.Def.Ability == Ability.SameCardMultiplier)
             {
                 value *= row.Cards.Count(x => x.Def.Id == c.Def.Id);

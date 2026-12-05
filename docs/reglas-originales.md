@@ -91,7 +91,9 @@ Los efectos solo eligen como objetivo cartas que **no son de oro** de las 6 fila
 **Efectos continuos (en `Update` y `OnTransformChildrenChanged`):**
 
 - **Clima** (`ClimaDespeje`, una ranura por tipo de fila): mientras haya un clima en la ranura, las cartas de **plata**
-  de esa fila **en los dos lados** valen 1. El clima le gana al buff (la carta sale de la lista del buff).
+  de esa fila **en los dos lados** pasan a valer 1. Si la fila tiene buff, la carta sale de la lista del buff y,
+  en el siguiente frame, `BuffFila.Update` la vuelve a duplicar: con clima y buff la carta vale 1 × 2 = 2.
+  Lo mismo ocurre con las cartas repetidas (`SameCardEffect` multiplica ese 1 por el número de copias).
 - **Despeje** ("Sale el Sol", solo cabe en la ranura `C(R)`): devuelve el poder base a **todas** las filas
   (de paso deshace también el buff y los efectos 5 y 10, y borra las listas estáticas), y manda los climas y el propio despeje al cementerio.
 - **Buff** ("For Honor", ranura `Buff` de una fila): multiplica ×2 las cartas de plata de la fila, incluidas las que lleguen después.

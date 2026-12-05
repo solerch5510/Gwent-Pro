@@ -26,6 +26,40 @@ public class PowerAndEffectTests
     }
 
     [Fact]
+    public void Weather_SetsTheBaseToOne_ButBuffStillDoubles_AndClearRestoresIt()
+    {
+        // El ejemplo de Ernesto: carta A de poder 3 en una fila con buff.
+        //   con buff y clima → 1 × 2 = 2;   despeje → 3 × 2 = 6
+        var b = new Board();
+        var a = b.OnBoard(0, C.Archer);                                      // A: poder base 3 (fila Range)
+        b.State.Players[0].Row(RowType.Range).Buff = new CardInstance(1, C.Horn, 0);
+        var fog = b.Hand(1, C.Fog);                                          // clima de la fila Range
+        var sun = b.Hand(0, C.Sun);
+        b.Hand(0, C.Knight);
+        b.Hand(1, C.Knight);
+        b.State.Current = 1;
+
+        Assert.Equal(6, b.Power(a));   // solo buff: 3 × 2
+
+        b.Play(fog);
+        Assert.Equal(2, b.Power(a));   // clima + buff: 1 × 2
+
+        b.Play(sun);
+        Assert.Equal(6, b.Power(a));   // despeje: vuelve a 3 × 2
+    }
+
+    [Fact]
+    public void Weather_SameCardMultiplierStillAppliesOnTopOfOne()
+    {
+        // Como SameCardEffect en Unity: con clima, cada copia vale 1 × (número de copias).
+        var b = new Board();
+        var t = b.OnBoard(0, C.Twin);
+        b.OnBoard(0, C.Twin);
+        b.State.Weather.Add(new CardInstance(1, C.Frost, 1));
+        Assert.Equal(2, b.Power(t));
+    }
+
+    [Fact]
     public void Clear_RemovesOnlyWeather_BuffStays()
     {
         var b = new Board();
@@ -38,7 +72,7 @@ public class PowerAndEffectTests
         b.State.Current = 1;
 
         b.Play(frost);
-        Assert.Equal(1, b.Power(knight)); // el clima le gana al buff
+        Assert.Equal(2, b.Power(knight)); // clima: base 1, y el buff la duplica
 
         b.Play(sun);
         Assert.Equal(10, b.Power(knight)); // despeje: solo quita el clima (decisión D4)

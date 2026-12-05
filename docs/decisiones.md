@@ -39,3 +39,10 @@ En el original había que cambiar exactamente 2.
 
 ### D9 — Trabajo en ramas
 **Decisión (Ernesto):** cada cambio va en su propia rama (por ejemplo `feature/headless-engine`) y se integra en `main` cuando está revisado.
+
+### D10 — El clima cambia la base a 1; el buff y las repetidas se aplican encima
+**Fecha:** 2026-12-05
+**Contexto:** la primera versión del motor hacía que el clima *anulara* la carta (valía 1 aunque hubiera buff).
+Ernesto aclaró cómo funcionaba el juego en Unity: una carta de poder 3 con buff y clima vale 1 × 2 = 2, y tras el despeje 3 × 2 = 6.
+Al releer `ClimaDespeje` y `BuffFila` se confirmó: el clima saca la carta de la lista del buff y el buff la vuelve a duplicar en el siguiente frame.
+**Decisión:** el clima solo sustituye la base por 1; las repetidas y el buff se aplican después, igual que en Unity.
